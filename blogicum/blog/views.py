@@ -52,13 +52,13 @@ def index(request):
 
 def post_detail(request, id):
     post = None
-    for p in posts:
+    for current_post in posts:
         if p['id'] == id:
-            post = p
+            post = current_post
             break
 
     if post is None:
-        raise Http404("Пост не найден")
+        raise Http404('Пост не найден')
 
     context = {'post': post}
     return render(request, 'blog/detail.html', context)
