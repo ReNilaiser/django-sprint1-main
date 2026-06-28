@@ -53,7 +53,7 @@ def index(request):
 def post_detail(request, id):
     post = None
     for current_post in posts:
-        if p['id'] == id:
+        if current_post['id'] == id:
             post = current_post
             break
 
